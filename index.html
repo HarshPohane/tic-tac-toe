@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Tic Tac Toe</title>
+
+    <style>
+        body {
+    font-family: Arial, Helvetica, sans-serif;
+    text-slign: center;
+
+}
+
+.game {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 10px;
+    justify-content: center;
+    margin: 30px;
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    border: 2px solid black;
+    font-size: 40px;
+    display: flex;
+     align-items:center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.reset {
+    padding: 10px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 20px;
+}
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <h1>Tic Tac Toe</h1>
+
+        <p id="current-player">Current Player: player1</p>
+        <div class="game">
+            <div class="cell" onclick="makeover(0)"></div>
+            <div class="cell" onclick="makeover(1)"></div>
+            <div class="cell" onclick="makeover(2)"></div>
+            <div class="cell" onclick="makeover(3)"></div>
+            <div class="cell" onclick="makeover(4)"></div>
+            <div class="cell" onclick="makeover(5)"></div>
+            <div class="cell" onclick="makeover(6)" ></div>
+            <div class="cell" onclick="makeover(7)"></div>
+            <div class="cell" onclick="makeover(8)"></div>
+
+        </div>
+        <button type="button" class="reset">Reset </button>
+    </div>
+    <script>
+     const board = [-1,-1,-1,-1,-1,-1,-1,-1,-1];
+
+     let currentplayer = 1;
+     let gameover = false;
+
+     const renderboard = () => {
+        const allboxes = document.queryselectorAll(".cell");
+        console.log(allboxes);
+
+        allboxes.forEach((box, index) => {
+        if(board[index] === 1){
+            box.innertext = "x";
+        }
+        else if (board[index] === 2){
+            box.innertext = "o";
+
+        }
+        else{
+            box.innertext = "";
+        }
+        })
+    };
+    
+
+      const makeover = (index) => {
+        console.log(index);
+
+      }
+    </script>
+</body>
+
+</html>
