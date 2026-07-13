@@ -7,36 +7,36 @@
 
     <style>
         body {
-    font-family: Arial, Helvetica, sans-serif;
-    text-slign: center;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
 
-}
+        }
 
-.game {
-    display: grid;
-    grid-template-columns: repeat(3, 100px);
-    gap: 10px;
-    justify-content: center;
-    margin: 30px;
-}
+        .game {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 10px;
+            justify-content: center;
+            margin: 2px;
+        }
 
-.cell {
-    width: 100px;
-    height: 100px;
-    border: 2px solid black;
-    font-size: 40px;
-    display: flex;
-     align-items:center;
-    justify-content: center;
-    cursor: pointer;
-}
+        .cell {
+            width: 100px;
+            height: 100px;
+            border: 2px solid black;
+            font-size: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
 
-.reset {
-    padding: 10px 30px;
-    font-size: 16px;
-    cursor: pointer;
-    margin: 20px;
-}
+        .reset {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 20px;
+        }
     </style>
 </head>
 
@@ -46,48 +46,109 @@
 
         <p id="current-player">Current Player: player1</p>
         <div class="game">
-            <div class="cell" onclick="makeover(0)"></div>
-            <div class="cell" onclick="makeover(1)"></div>
-            <div class="cell" onclick="makeover(2)"></div>
-            <div class="cell" onclick="makeover(3)"></div>
-            <div class="cell" onclick="makeover(4)"></div>
-            <div class="cell" onclick="makeover(5)"></div>
-            <div class="cell" onclick="makeover(6)" ></div>
-            <div class="cell" onclick="makeover(7)"></div>
-            <div class="cell" onclick="makeover(8)"></div>
+            <div class="cell" onclick="makemove(0)"></div>
+            <div class="cell" onclick="makemove(1)"></div>
+            <div class="cell" onclick="makemove(2)"></div>
+            <div class="cell" onclick="makemove(3)"></div>
+            <div class="cell" onclick="makemove(4)"></div>
+            <div class="cell" onclick="makemove(5)"></div>
+            <div class="cell" onclick="makemove(6)"></div>
+            <div class="cell" onclick="makemove(7)"></div>
+            <div class="cell" onclick="makemove(8)"></div>
 
         </div>
         <button type="button" class="reset">Reset </button>
     </div>
     <script>
-     const board = [-1,-1,-1,-1,-1,-1,-1,-1,-1];
+        const board = [-1, -1, -1, -1, -1, -1, -1, -1, -1];
+        console.log(board);
 
-     let currentplayer = 1;
-     let gameover = false;
+        let currentplayer = "player1";
+        let gameover = false;
 
-     const renderboard = () => {
-        const allboxes = document.queryselectorAll(".cell");
-        console.log(allboxes);
+        const renderboard = () => {
+            const allboxes = document.queryselectorAll(".cell");
+            console.log(allboxes);
 
-        allboxes.forEach((box, index) => {
-        if(board[index] === 1){
-            box.innertext = "x";
+            allboxes.forEach((box, index) => {
+                if (board[index] === "player1") {
+                    box.innertext = "O";
+                }
+                else if (board[index] === "player2") {
+                    box.innertext = "X";
+
+                }
+                else {
+                    box.innertext = "";
+                }
+            })
+        };
+
+
+        const makemove = (index) => {
+            if (gameover) {
+                alert("game is already over . please reset the game.")
+                return;
+            }
+
+
+            if (board[index] !== -1) {
+                alert("invalid move");
+                return
+            }
+
+            board[index] = currentplayer;
+            renderboard()
+
+            const winner = checkWinner();
+
+            if(winner) {
+                alert{`&{winner} wins!`}
+                gameover = true;
+                return
+            }
+
+            if (currentplayer === "player1") {
+                currentplayer = "player2"
+            }
+            else {
+                currentplayer = "player1"
+            }
+            document.getElementById("current-player").innertext = `Current Player : ${currentPlayer}`;
         }
-        else if (board[index] === 2){
-            box.innertext = "o";
+
+        function isPlayerPresent(places, player) {
+            const { a, b, c } = places;
+
+            return {
+                    board[a] === player &&
+                    board[b] === player &&
+                    board[c] === player
+
+            }
 
         }
-        else{
-            box.innertext = "";
+
+        function checkWinner() {
+            const winningComibination = [
+                [0, 1 ,2],
+                [3, 4 ,5],
+                [6, 7 ,8],
+                [0, 3 ,6],
+                [1, 4 ,7],
+                [2, 5 ,8],
+                [0, 4 ,8],
+                [2, 4 ,6],
+            ];
+
+            for (let combination of winningComibination){
+                if(is playerPersent(combination, "player1")){
+
+                }
+            }
         }
-        })
-    };
-    
 
-      const makeover = (index) => {
-        console.log(index);
 
-      }
     </script>
 </body>
 
